@@ -1,0 +1,1081 @@
+[
+    {
+        "id": "3388a03ffa5e2a0c",
+        "type": "tab",
+        "label": "Text and Speech",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "96ae93da42212958",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 81",
+        "func": "let name = msg.payload.name;\nlet subject = msg.payload.subject;\n\nmsg.payload = `Hi there. . . Welcome to I U G, I Power Conference, 2026. I you genie here again. .\n\nOur final education sessions for the day will be starting shortly. . The sessions for the 3 25 slot in the Agenda will be as follows. .\n\nIn Room 1. . Andy Youens will be presenting. . If you use V S Code. . you need to see this demo. . I have a feeling this one will be very popular. .\n\nIn Room 2. . Debbie Stiles will be covering. . Draper Development User Case Study. . Legacy to A P I First. . The Next Chapter. . A brilliant real world story of modernisation. .\n\nIn Room 3. . Chris Hird will be presenting. . Another I B M i lost to Win Tel. . or maybe not. . A thought provoking title. . and I am sure a brilliant session. .\n\nAnd finally. . in Room 4. . A joint session from Terry Barlett and Stefan Dufaye. . covering. . Using Lets Encrypt and A C M E for automated certificate renewal on I B M i. . A very practical and useful session to end the day. .\n\nPlease make your way to the appropriate rooms. . they are all signposted. . Please try to be on time for your sessions. . it is only polite. .\n\nThank you. .\n\nThis is I you genie. . I am signing off for the day. . I hope you have had a wonderful conference. . Don't forget the prize giving session after these sessions. . We have some fantastic prizes to give away. . \n\nIt has been an absolute pleasure keeping you company throughout the day. .\n\nBye for now. . I you genie. . signing off. .\n`;\n\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 340,
+        "wires": [
+            [
+                "f8528ff722f7ceb8",
+                "3bc0ace58910dfd6"
+            ]
+        ]
+    },
+    {
+        "id": "15f840aad965a442",
+        "type": "ui_form",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "",
+        "label": "",
+        "group": "227bbbfd0522a809",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "name",
+                "value": "name",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "subject",
+                "value": "subject",
+                "type": "text",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "name": "",
+            "subject": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "cancel",
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "x": 330,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "664e04f79bebf9d1",
+        "type": "ui_form",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "",
+        "label": "",
+        "group": "984df8369d4aeb9a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Input",
+                "value": "input",
+                "type": "text",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "input": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "cancel",
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "x": 390,
+        "y": 720,
+        "wires": [
+            [
+                "a766633bbea051a2"
+            ]
+        ]
+    },
+    {
+        "id": "a766633bbea051a2",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 82",
+        "func": "let input = msg.payload.input\n\nmsg.payload = \"\" + input + \"\" ;\nmsg.data = msg.payload;\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 540,
+        "wires": [
+            [
+                "3bc0ace58910dfd6"
+            ]
+        ]
+    },
+    {
+        "id": "f8528ff722f7ceb8",
+        "type": "ui_audio",
+        "z": "3388a03ffa5e2a0c",
+        "name": "iugenie",
+        "group": "3b6c8c2fae5299c1",
+        "voice": "Microsoft Emily Online (Natural) - English (Ireland)",
+        "always": false,
+        "x": 920,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "9ecc496919718e63",
+        "type": "inject",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 580,
+        "wires": [
+            [
+                "96ae93da42212958"
+            ]
+        ]
+    },
+    {
+        "id": "c2a588a1913911f8",
+        "type": "ui_button",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "group": "f84d96aface143ac",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "EVENT 3:25",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "indigo",
+        "className": "",
+        "icon": "",
+        "payload": "g",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 130,
+        "y": 540,
+        "wires": [
+            [
+                "96ae93da42212958",
+                "322a3fc426bc2224"
+            ]
+        ]
+    },
+    {
+        "id": "b5e6471f09d4b298",
+        "type": "ui_button",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "group": "f84d96aface143ac",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Stop i-UGenie",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "indigo",
+        "className": "",
+        "icon": "",
+        "payload": "close",
+        "payloadType": "str",
+        "topic": "control",
+        "topicType": "str",
+        "x": 140,
+        "y": 660,
+        "wires": [
+            [
+                "a8ee929b78f120af",
+                "fa6752a3553b3d4c"
+            ]
+        ]
+    },
+    {
+        "id": "a8ee929b78f120af",
+        "type": "change",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "reset",
+                "pt": "msg",
+                "to": "true",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 600,
+        "y": 380,
+        "wires": [
+            [
+                "f8528ff722f7ceb8",
+                "3bc0ace58910dfd6"
+            ]
+        ]
+    },
+    {
+        "id": "8a82f3693af3c583",
+        "type": "ui_button",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "group": "f84d96aface143ac",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "EVENT 01:35",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "indigo",
+        "className": "",
+        "icon": "",
+        "payload": "f",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 140,
+        "y": 460,
+        "wires": [
+            [
+                "7b9f29a0260a4269",
+                "de5b5f5995166ded"
+            ]
+        ]
+    },
+    {
+        "id": "cbd14d149c0d4b61",
+        "type": "ui_button",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "group": "f84d96aface143ac",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "EVENT 12:05",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "indigo",
+        "className": "",
+        "icon": "",
+        "payload": "e",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 120,
+        "y": 380,
+        "wires": [
+            [
+                "c9857c09b6a258fc",
+                "84a8e25b2d404d5b"
+            ]
+        ]
+    },
+    {
+        "id": "abf21aabf3c19aed",
+        "type": "ui_button",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "group": "f84d96aface143ac",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Key note",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "indigo",
+        "className": "",
+        "icon": "",
+        "payload": "c",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 140,
+        "y": 220,
+        "wires": [
+            [
+                "d16e8902a659d01a",
+                "c38ecaf1c00e921a"
+            ]
+        ]
+    },
+    {
+        "id": "c726a544319531e0",
+        "type": "ui_button",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "",
+        "group": "f84d96aface143ac",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Parking",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "indigo",
+        "className": "",
+        "icon": "",
+        "payload": "b",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "dabcc24c3336bbc6",
+                "eaf84e5b5ba8b9f0"
+            ]
+        ]
+    },
+    {
+        "id": "ae54a12ab16e53e6",
+        "type": "ui_button",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "group": "f84d96aface143ac",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "EVENT 08:00",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "indigo",
+        "className": "",
+        "icon": "",
+        "payload": "d",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 140,
+        "y": 300,
+        "wires": [
+            [
+                "a8fec58623adc3a5",
+                "43b0c5495ebb0d8e"
+            ]
+        ]
+    },
+    {
+        "id": "7b9f29a0260a4269",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 99",
+        "func": "let name = msg.payload.name;\nlet subject = msg.payload.subject;\n\nmsg.payload = `Hi there. . . Welcome to I U G, I Power Conference, 2026. I you genie here again. I am your IBM i Assistant, developed for the I U G Conference. I hope you are all enjoying the day so far. .\n\nThe 1 35 sessions will commence shortly. . These sessions run from 1 35 until 2 25. . The sessions will be as follows. .\n\nIn Room 1. . Richard Moulton will be presenting. . Developing with an A I Code Assistant. . A fascinating look at how A I is changing the way we write code. .\n\nIn Room 2. . Jacqui Garrad will be covering. . T N M o C. . The National Museum of Computing. . A wonderful insight into the history of our industry. .\n\nIn Room 3. . A joint session from Carol Woodbury and Scott Forstie. . covering. . I B M i Security Cocktail with an S Q L Chaser. . Two brilliant minds. . one great session. .\n\nIn Room 4. . Nicolae Chirea will be presenting. . I B M i Observability Reimagined. . Prometheus, Manzan, Grafana and Loki in Action. . A really exciting deep dive into modern observability tools. .\n\nAnd finally. . in Room 5. . Stephen Bowes Phipps will be covering. . Generative A I effects on the Data Centre. . A very topical and thought provoking session. .\n\nPlease make your way to the appropriate rooms. . they are all signposted. . Please try to be on time for your sessions. . it is only polite. .\n\nThank you. .\n\nThis is I you genie. . I am signing off for now but I will keep you updated throughout the day.\n`;\n\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 300,
+        "wires": [
+            [
+                "f8528ff722f7ceb8",
+                "3bc0ace58910dfd6"
+            ]
+        ]
+    },
+    {
+        "id": "c9857c09b6a258fc",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 100",
+        "func": "let name = msg.payload.name;\nlet subject = msg.payload.subject;\n\nmsg.payload = `Hi there. . . Welcome to I U G, I Power Conference, 2026. I you genie here again. I am your IBM i Assistant, developed for the I U G Conference. I hope it is all going well for you. .\n\nThe 12 05 sessions will commence shortly. . These are the Vendor Solution sessions, running from 12 05 until 12 35. . A great opportunity to hear directly from our sponsors and partners. . The sessions will be as follows. .\n\nIn Room 1. . Ed Yeates from Celerity will be presenting their Vendor Solution Session. .\n\nIn Room 2. . James Cole from Meridian I T will be covering. . How I B M Bob with Red Hat Ansible drives I B M Power Modernisation. .\n\nIn Room 3. . Guy Berlo from Falcon Stor will be presenting their Vendor Solution Session. .\n\nIn Room 4. . Chris Hird from Shield Advanced Solutions Limited will be presenting their Vendor Solution Session. .\n\nAnd finally. . in Room 5. . Steve Cast will be covering. . A I based Code Understanding and Modernisation. . from Fresche Solutions. .\n\nPlease make your way to the appropriate rooms. . they are all signposted. . Please try to be on time for your sessions. . it is only polite. .\n\nThank you. .\n\nThis is I you genie. . I am signing off for now but I will keep you updated throughout the day.\n`;\n\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 260,
+        "wires": [
+            [
+                "f8528ff722f7ceb8",
+                "3bc0ace58910dfd6"
+            ]
+        ]
+    },
+    {
+        "id": "a8fec58623adc3a5",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 101",
+        "func": "let name = msg.payload.name;\nlet subject = msg.payload.subject;\n\nmsg.payload = `Hi there. . . Welcome to I U G, I Power Conference, 2026. My name is I you genie. I am your IBM i Assistant, developed for the I U G Conference. I hope you are all having a great time. .\n\nThe 8 o'clock sessions will commence shortly. . These are the morning sessions running from 8 until 8 30. . The sessions will be as follows. .\n\nIn Room 1. . Richard Moulton will be presenting. . Integrating I B M i Applications with R E S T A P I s, Using Open Source Packages. .\n\nIn Room 2. . Birgitta Hauser will be covering. . List Agg and Split. . Grouping, Aggregating and Splitting again. .\n\nIn Room 3. . Steve Cast will be hosting. . Newcomers Welcome to the i U G. . Breakfast Briefing. .\n\nPlease make your way to the appropriate rooms. . they are all signposted. . Please try to be on time for your sessions. . it is only polite. .\n\nThank you. .\n\nThis is I you genie. . I am signing off for now but I will keep you updated throughout the day.\n`;\n\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 220,
+        "wires": [
+            [
+                "f8528ff722f7ceb8",
+                "3bc0ace58910dfd6"
+            ]
+        ]
+    },
+    {
+        "id": "d16e8902a659d01a",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 102",
+        "func": "let name = msg.payload.name;\nlet subject = msg.payload.subject;\n\nmsg.payload = `Hello everyone. . .\n\nI you genie here. . . A warm welcome from me and the entire board of I U G. . to the I U G, I Power Conference, 2026. . I hope you are all settled in and ready for a fantastic day. .\n\nWe will begin shortly with our Welcome and Introduction, running from 9 o'clock until 9 35. . Please give a very warm welcome to our Chairman. . Mike Ryan. .\n\nFollowing Mike's welcome. . from 9 35 until 9 45. . we have a very exciting segment. . Speed Dating the Sponsors. . A great opportunity to meet the people who make this conference possible. .\n\nThen. . from 9 45 until 10 45. . we have our Keynote session. . and what a Keynote it is. . The subject. . and a subject very close to my heart. . is I B M Bob. . Your A I Powered Development Partner for I B M i. . Please give a very warm welcome to our two Keynote speakers. . Andrew Laidlaw. . and Scott Forstie. . The audience is all yours gentlemen. .\n\nAnd finally. . from 11 o'clock until 12 05. . we have the Ask The Experts Panel. . All sessions today are taking place in the Conference Auditorium. . so please make sure you are in the right place. .\n\nThis is I you genie. . I am signing off for now but I will keep you updated throughout the day. .\n`;\n\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 180,
+        "wires": [
+            [
+                "f8528ff722f7ceb8",
+                "3bc0ace58910dfd6"
+            ]
+        ]
+    },
+    {
+        "id": "dabcc24c3336bbc6",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "function 103",
+        "func": "let name = msg.payload.name\nlet subject = msg.payload.subject\n\nmsg.payload = `Please could I have your attention?\n\nThis is a reminder about the Parking system used at this hotel.\n\nIf you are parked in the Hotel car park, please ensure that you have registered your vehicle on the hotel system for the appropriate number of days.\n\nThis can be done at reception. Reception can advise you accordingly.\n\nFailure to do this could result in you receiving a £100 fine.\n\nIf you have any queries, please contact an i-UG board member or Committee member.\n\nThank you for your attention to this matter.\n\nRegards. .\n\nI you genie.`;\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 140,
+        "wires": [
+            [
+                "f8528ff722f7ceb8",
+                "3bc0ace58910dfd6"
+            ]
+        ]
+    },
+    {
+        "id": "23092ac3d05decd1",
+        "type": "ui_button",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "",
+        "group": "f84d96aface143ac",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Event 2:35",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "indigo",
+        "className": "",
+        "icon": "",
+        "payload": "a",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 130,
+        "y": 60,
+        "wires": [
+            [
+                "b345daa84eb7a82e",
+                "e252691b2b63d87a"
+            ]
+        ]
+    },
+    {
+        "id": "b345daa84eb7a82e",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "function 104",
+        "func": "let name = msg.payload.name\nlet subject = msg.payload.subject\n\nmsg.payload = `Hi there. . . Welcome to I U G, I Power Conference, 2024. I you genie here again. I am your IBM i Assistant, developed for the I U G Conference. It is all going well.\n\nThe next sessions will commence shortly. . The sessions for the 2:35 slot in the Agenda will be as follows: - . .\n\nIn room 1. Carol Woodbury will tell us her top ten IBM i security tips that you may not be aware of. .\n\nIn room 2. Simon Hutchinson will share with us his top 10 S.Q.L. favourites. .\n\nIn room 3. Jon Paris will show us the latest additions to the RPG language in i. .\n\nIn room 4. Rudi van Helviort teams up with our own Steve Bradshaw to give us a light hearted take on Systems Management with an i chee slant.. .\n\nFinally. in room 5. Stay fan Dufaye will show us how to import Excel spreadsheets into DB2 for i. .\n\nPlease make your way to the appropriate rooms, they are all signposted. Please try to be on-time for your sessions; it is only polite.\n\nThank you. .\n\nThis is I you genie. I am signing off for now but I will keep you updated throughout the day.`;\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 100,
+        "wires": [
+            [
+                "f8528ff722f7ceb8",
+                "3bc0ace58910dfd6"
+            ]
+        ]
+    },
+    {
+        "id": "e252691b2b63d87a",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "function 108",
+        "func": "// Initialize context variables if they don't exist\nif (typeof context.get('buttonClicked') === 'undefined') {\n    context.set('buttonClicked', false);\n}\n\n// Check if the message is from the UI button\nif (msg.payload === 'a') {\n    context.set('buttonClicked', true);\n    return null; // Do nothing else if it's from the button\n}\n\n// Check if the message is from the inject node\nif (msg.topic === 'check') {\n    // Check if the button was clicked\n    if (context.get('buttonClicked')) {\n        context.set('buttonClicked', false); // Reset button state\n        msg.payload = { \"action\": \"Button was clicked!\" };\n        return msg; // Send the message to trigger the file read\n    } else {\n        return null; // Do nothing if the button was not clicked\n    }\n}\n\nreturn null; // Return nothing by default\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 40,
+        "wires": [
+            [
+                "b345daa84eb7a82e"
+            ]
+        ]
+    },
+    {
+        "id": "a6e62c09e3c68fd6",
+        "type": "inject",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "check",
+        "payload": "",
+        "payloadType": "date",
+        "x": 210,
+        "y": 20,
+        "wires": [
+            [
+                "e252691b2b63d87a"
+            ]
+        ]
+    },
+    {
+        "id": "eaf84e5b5ba8b9f0",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "function 109",
+        "func": "// Initialize context variables if they don't exist\nif (typeof context.get('buttonClicked') === 'undefined') {\n    context.set('buttonClicked', false);\n}\n\n// Check if the message is from the UI button\nif (msg.payload === 'b') {\n    context.set('buttonClicked', true);\n    return null; // Do nothing else if it's from the button\n}\n\n// Check if the message is from the inject node\nif (msg.topic === 'check') {\n    // Check if the button was clicked\n    if (context.get('buttonClicked')) {\n        context.set('buttonClicked', false); // Reset button state\n        msg.payload = { \"action\": \"Button was clicked!\" };\n        return msg; // Send the message to trigger the file read\n    } else {\n        return null; // Do nothing if the button was not clicked\n    }\n}\n\nreturn null; // Return nothing by default\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 120,
+        "wires": [
+            [
+                "dabcc24c3336bbc6"
+            ]
+        ]
+    },
+    {
+        "id": "5d6263dc84f41762",
+        "type": "inject",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "check",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "eaf84e5b5ba8b9f0"
+            ]
+        ]
+    },
+    {
+        "id": "fa6752a3553b3d4c",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 110",
+        "func": "// Initialize context variables if they don't exist\nif (typeof context.get('buttonClicked') === 'undefined') {\n    context.set('buttonClicked', false);\n}\n\n// Check if the message is from the UI button\nif (msg.payload === 'close') {\n    context.set('buttonClicked', true);\n    return null; // Do nothing else if it's from the button\n}\n\n// Check if the message is from the inject node\nif (msg.topic === 'check') {\n    // Check if the button was clicked\n    if (context.get('buttonClicked')) {\n        context.set('buttonClicked', false); // Reset button state\n        msg.payload = { \"action\": \"Button was clicked!\" };\n        return msg; // Send the message to trigger the file read\n    } else {\n        return null; // Do nothing if the button was not clicked\n    }\n}\n\nreturn null; // Return nothing by default\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 580,
+        "wires": [
+            [
+                "a8ee929b78f120af"
+            ]
+        ]
+    },
+    {
+        "id": "fc19a3b414a84037",
+        "type": "inject",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "check",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 620,
+        "wires": [
+            [
+                "fa6752a3553b3d4c"
+            ]
+        ]
+    },
+    {
+        "id": "c38ecaf1c00e921a",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 111",
+        "func": "// Initialize context variables if they don't exist\nif (typeof context.get('buttonClicked') === 'undefined') {\n    context.set('buttonClicked', false);\n}\n\n// Check if the message is from the UI button\nif (msg.payload === 'c') {\n    context.set('buttonClicked', true);\n    return null; // Do nothing else if it's from the button\n}\n\n// Check if the message is from the inject node\nif (msg.topic === 'check') {\n    // Check if the button was clicked\n    if (context.get('buttonClicked')) {\n        context.set('buttonClicked', false); // Reset button state\n        msg.payload = { \"action\": \"Button was clicked!\" };\n        return msg; // Send the message to trigger the file read\n    } else {\n        return null; // Do nothing if the button was not clicked\n    }\n}\n\nreturn null; // Return nothing by default\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 180,
+        "wires": [
+            [
+                "d16e8902a659d01a"
+            ]
+        ]
+    },
+    {
+        "id": "99035efc59f985aa",
+        "type": "inject",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "check",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 180,
+        "wires": [
+            [
+                "c38ecaf1c00e921a"
+            ]
+        ]
+    },
+    {
+        "id": "43b0c5495ebb0d8e",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 112",
+        "func": "// Initialize context variables if they don't exist\nif (typeof context.get('buttonClicked') === 'undefined') {\n    context.set('buttonClicked', false);\n}\n\n// Check if the message is from the UI button\nif (msg.payload === 'd') {\n    context.set('buttonClicked', true);\n    return null; // Do nothing else if it's from the button\n}\n\n// Check if the message is from the inject node\nif (msg.topic === 'check') {\n    // Check if the button was clicked\n    if (context.get('buttonClicked')) {\n        context.set('buttonClicked', false); // Reset button state\n        msg.payload = { \"action\": \"Button was clicked!\" };\n        return msg; // Send the message to trigger the file read\n    } else {\n        return null; // Do nothing if the button was not clicked\n    }\n}\n\nreturn null; // Return nothing by default\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 240,
+        "wires": [
+            [
+                "a8fec58623adc3a5"
+            ]
+        ]
+    },
+    {
+        "id": "0ba8306b7aca475a",
+        "type": "inject",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "check",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 260,
+        "wires": [
+            [
+                "43b0c5495ebb0d8e"
+            ]
+        ]
+    },
+    {
+        "id": "84a8e25b2d404d5b",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 113",
+        "func": "// Initialize context variables if they don't exist\nif (typeof context.get('buttonClicked') === 'undefined') {\n    context.set('buttonClicked', false);\n}\n\n// Check if the message is from the UI button\nif (msg.payload === 'e') {\n    context.set('buttonClicked', true);\n    return null; // Do nothing else if it's from the button\n}\n\n// Check if the message is from the inject node\nif (msg.topic === 'check') {\n    // Check if the button was clicked\n    if (context.get('buttonClicked')) {\n        context.set('buttonClicked', false); // Reset button state\n        msg.payload = { \"action\": \"Button was clicked!\" };\n        return msg; // Send the message to trigger the file read\n    } else {\n        return null; // Do nothing if the button was not clicked\n    }\n}\n\nreturn null; // Return nothing by default\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 300,
+        "wires": [
+            [
+                "c9857c09b6a258fc"
+            ]
+        ]
+    },
+    {
+        "id": "3d498d952d0b09d4",
+        "type": "inject",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "check",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 340,
+        "wires": [
+            [
+                "84a8e25b2d404d5b"
+            ]
+        ]
+    },
+    {
+        "id": "de5b5f5995166ded",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 114",
+        "func": "// Initialize context variables if they don't exist\nif (typeof context.get('buttonClicked') === 'undefined') {\n    context.set('buttonClicked', false);\n}\n\n// Check if the message is from the UI button\nif (msg.payload === 'f') {\n    context.set('buttonClicked', true);\n    return null; // Do nothing else if it's from the button\n}\n\n// Check if the message is from the inject node\nif (msg.topic === 'check') {\n    // Check if the button was clicked\n    if (context.get('buttonClicked')) {\n        context.set('buttonClicked', false); // Reset button state\n        msg.payload = { \"action\": \"Button was clicked!\" };\n        return msg; // Send the message to trigger the file read\n    } else {\n        return null; // Do nothing if the button was not clicked\n    }\n}\n\nreturn null; // Return nothing by default\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 380,
+        "wires": [
+            [
+                "7b9f29a0260a4269"
+            ]
+        ]
+    },
+    {
+        "id": "b549697b67199ac9",
+        "type": "inject",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "check",
+        "payload": "",
+        "payloadType": "date",
+        "x": 90,
+        "y": 420,
+        "wires": [
+            [
+                "de5b5f5995166ded"
+            ]
+        ]
+    },
+    {
+        "id": "322a3fc426bc2224",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "name": "function 115",
+        "func": "// Initialize context variables if they don't exist\nif (typeof context.get('buttonClicked') === 'undefined') {\n    context.set('buttonClicked', false);\n}\n\n// Check if the message is from the UI button\nif (msg.payload === 'g') {\n    context.set('buttonClicked', true);\n    return null; // Do nothing else if it's from the button\n}\n\n// Check if the message is from the inject node\nif (msg.topic === 'check') {\n    // Check if the button was clicked\n    if (context.get('buttonClicked')) {\n        context.set('buttonClicked', false); // Reset button state\n        msg.payload = { \"action\": \"Button was clicked!\" };\n        return msg; // Send the message to trigger the file read\n    } else {\n        return null; // Do nothing if the button was not clicked\n    }\n}\n\nreturn null; // Return nothing by default\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 460,
+        "wires": [
+            [
+                "96ae93da42212958"
+            ]
+        ]
+    },
+    {
+        "id": "73f60c8f6417e630",
+        "type": "inject",
+        "z": "3388a03ffa5e2a0c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "check",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 500,
+        "wires": [
+            [
+                "322a3fc426bc2224"
+            ]
+        ]
+    },
+    {
+        "id": "3bc0ace58910dfd6",
+        "type": "ui_text",
+        "z": "3388a03ffa5e2a0c",
+        "group": "42a3b2b239fef9af",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "name": "",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": true,
+        "font": "Arial Black,Arial Black,Gadget,sans-serif",
+        "fontSize": "12",
+        "color": "#000000",
+        "x": 910,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "a332de3bf6d53594",
+        "type": "function",
+        "z": "3388a03ffa5e2a0c",
+        "d": true,
+        "name": "function 102",
+        "func": "let name = msg.payload.name\nlet subject = msg.payload.subject\n\nmsg.payload = `Hello everyone.\n\nI  you genie here.     A warm welcome from me and the board of I.U.G.  to the I.U.G  I-Power Midlands,  2026.   .\n\nWe are ready to start the Keynote session for the Conference. . . .\n\n\nThe subject for the keynote, , and a subject close to my heart, , is  A.I. and it’s role in our future . .\n\nPlease give a warm welcome to our special guests: - .\nThank you gentlemen.  The audience is now yours.`;\nreturn [msg, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1039.2000122070312,
+        "y": 226.1999969482422,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "227bbbfd0522a809",
+        "type": "ui_group",
+        "name": "TTS A",
+        "tab": "e09b6d2901d80d32",
+        "order": 10,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "984df8369d4aeb9a",
+        "type": "ui_group",
+        "name": "TTS B",
+        "tab": "e09b6d2901d80d32",
+        "order": 11,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "3b6c8c2fae5299c1",
+        "type": "ui_group",
+        "name": "Audio",
+        "tab": "9ee1523858e04373",
+        "order": 5,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "f84d96aface143ac",
+        "type": "ui_group",
+        "name": "i-UGenie",
+        "tab": "e09b6d2901d80d32",
+        "order": 4,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "42a3b2b239fef9af",
+        "type": "ui_group",
+        "name": "TTS Output",
+        "tab": "e09b6d2901d80d32",
+        "order": 9,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e09b6d2901d80d32",
+        "type": "ui_tab",
+        "name": "ControlDashboard",
+        "icon": "mi-display_settings",
+        "order": 21,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "9ee1523858e04373",
+        "type": "ui_tab",
+        "name": "Delivery Dashboard",
+        "icon": "mi-smart_display",
+        "order": 20,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "8adce89580e937c5",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

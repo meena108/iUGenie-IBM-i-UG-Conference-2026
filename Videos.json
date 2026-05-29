@@ -1,0 +1,370 @@
+[
+    {
+        "id": "ac2e70476cfaeb73",
+        "type": "tab",
+        "label": "Video Control",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2a120aa0cd484a20",
+        "type": "group",
+        "z": "ac2e70476cfaeb73",
+        "name": "Video Switch ",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "6cb6e18ce11bdfe6",
+            "83192b599af6e709",
+            "3779058328aec0d7",
+            "62301a79380fa078",
+            "1f14b705c89d7892",
+            "7a21bbc09e7e9b71",
+            "add2f5acf7021e20",
+            "ce1575ed45db861c",
+            "3839b44cba918fe5",
+            "2a6063979d1af9a3",
+            "314828d38e3df22f"
+        ],
+        "x": 34,
+        "y": 59,
+        "w": 1032,
+        "h": 262
+    },
+    {
+        "id": "add2f5acf7021e20",
+        "type": "ui_template",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "group": "72e786147e6e681a",
+        "name": "",
+        "order": 1,
+        "width": 16,
+        "height": 12,
+        "format": "<div ng-bind-html=\"msg.payload\"></div>\n<script>\n    // Force reload of iframe\n    var iframe = document.querySelector('.live-feed-iframe');\n   if (iframe) {\n        iframe.src = iframe.src;\n    }\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 960,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "62301a79380fa078",
+        "type": "function",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "name": "function 93",
+        "func": "let site = '';\n\n// Retrieve the number from the payload\nlet number = msg.payload;\n\n// Initialize the payload with the URL based on the number\nif (number === 6) {\n    // URL for numbers above 5\n    site = 'http://ersc.ddns.net:8000/stream.mjpg'; \n    //site = 'http://192.168.30.10:8000/stream.mjpg';\n\n\n    msg.template = `<style>\n        .live-feed-container {\n            position: relative;\n            width: 100%; /* Set this to the width of the live feed */\n            height: 100vh; /* Set this to the height of the live feed */\n            overflow: hidden;\n        }\n        .live-feed-iframe {\n            position: absolute;\n            top: 50px; /* Adjust this value to shift the frame downwards */\n            left: 0; /* Adjust this value to shift the frame to the left */\n            width: 100%; /* Original width of your iframe */\n            height: calc(100% - 50px); /* Original height of your iframe, adjusted for the title */\n            border: none;\n            transform: scale(1.55);\n            transform-origin: top left;\n        }\n        .live-feed-title {\n            position: absolute;\n            top: 0;\n            width: 100%;\n            text-align: center;\n            background-color: rgba(0,0,0,0.5); /* Semi-transparent background for better visibility */\n            color: white;\n            padding: 10px 0;\n        }\n    </style>\n\n    <div class=\"live-feed-container\">\n        <div class=\"live-feed-title\">ESSIST OMIKRON - iUG Education - Surveillance Camera</div>\n        <iframe class=\"live-feed-iframe\" src=\"${site}\" frameborder=\"0\" allowfullscreen style=\"border:none; overflow:hidden;\"></iframe>\n    </div>`;\n} else if (number === 9) {\n    // URL for reduced volume YouTube video\n    msg.template = `\n    <div class=\"live-feed-container\">\n        <iframe id=\"yt-player\" class=\"live-feed-iframe\" src=\"https://www.youtube.com/embed/7eIyT3dLIeM?autoplay=1\" frameborder=\"0\" allowfullscreen style=\"border:none; overflow:hidden;\"></iframe>\n    </div>\n    <script>\n        var player;\n        function onPlayerReady(event) {\n            event.target.setVolume(20); // Set volume to 20%\n            event.target.playVideo(); // Ensure the video plays\n        }\n\n        function onYouTubeIframeAPIReady() {\n            player = new YT.Player('yt-player', {\n                events: {\n                    'onReady': onPlayerReady\n                }\n            });\n        }\n        \n        \n\n        \n\n        var tag = document.createElement('script');\n        tag.src = \"https://www.youtube.com/iframe_api\";\n        var firstScriptTag = document.getElementsByTagName('script')[0];\n        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);\n    </script>\n    <style>\n        .live-feed-container {\n            position: relative;\n            width: 100%; /* Set this to the width of the live feed */\n            height: 100vh; /* Set this to the height of the live feed */\n            overflow: hidden;\n        }\n        .live-feed-iframe {\n            position: absolute;\n            top: 0;\n            left: 0;\n            width: 100%; /* Original width of your iframe */\n            height: 100%; /* Original height of your iframe */\n            border: none;\n        }\n    </style>\n\n    `;\n} else if (number === 8) {\n    site = 'https://www.youtube.com/embed/VDYVrV0Hqpo?autoplay=1&mute=1&loop=1&playlist=VDYVrV0Hqpo';\n    msg.template = `<style>\n        .live-feed-container {\n            position: relative;\n            width: 100%; /* Set this to the width of the live feed */\n            height: 100vh; /* Set this to the height of the live feed */\n            overflow: hidden;\n        }\n        .live-feed-iframe {\n            position: absolute;\n            top: 0;\n            left: 0;\n            width: 100%; /* Original width of your iframe */\n            height: 100%; /* Original height of your iframe */\n            border: none;\n        }\n    </style>\n\n    <div class=\"live-feed-container\">\n        <iframe class=\"live-feed-iframe\" src=\"${site}\" frameborder=\"0\" allowfullscreen style=\"border:none; overflow:hidden;\"></iframe>\n    </div>`;\n} else {\n    // URL for numbers 5 and below\n    site = 'https://www.youtube.com/embed/7eIyT3dLIeM?autoplay=1&mute=1';\n    msg.template = `<style>\n        .live-feed-container {\n            position: relative;\n            width: 100%; /* Set this to the width of the live feed */\n            height: 100vh; /* Set this to the height of the live feed */\n            overflow: hidden;\n        }\n        .live-feed-iframe {\n            position: absolute;\n            top: 0;\n            left: 0;\n            width: 100%; /* Original width of your iframe */\n            height: 100%; /* Original height of your iframe */\n            border: none;\n        }\n    </style>\n\n    <div class=\"live-feed-container\">\n        <iframe class=\"live-feed-iframe\" src=\"${site}\" frameborder=\"0\" allowfullscreen style=\"border:none; overflow:hidden;\"></iframe>\n    </div>`;\n}\nmsg.timestamp = new Date().getTime();\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 280,
+        "wires": [
+            [
+                "7a21bbc09e7e9b71",
+                "add2f5acf7021e20"
+            ]
+        ]
+    },
+    {
+        "id": "7a21bbc09e7e9b71",
+        "type": "debug",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "name": "debug 1037",
+        "active": false,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 940,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "ce1575ed45db861c",
+        "type": "ui_button",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "name": "",
+        "group": "776e41f213063855",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "label": "Live Camera",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "green",
+        "className": "",
+        "icon": "",
+        "payload": "6",
+        "payloadType": "num",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 370,
+        "y": 100,
+        "wires": [
+            [
+                "1f14b705c89d7892"
+            ]
+        ]
+    },
+    {
+        "id": "3839b44cba918fe5",
+        "type": "ui_button",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "name": "",
+        "group": "776e41f213063855",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "label": "Muted Youtube",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "green",
+        "className": "",
+        "icon": "",
+        "payload": "3",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 380,
+        "y": 140,
+        "wires": [
+            [
+                "1f14b705c89d7892"
+            ]
+        ]
+    },
+    {
+        "id": "1f14b705c89d7892",
+        "type": "change",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "number",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg",
+                "dc": true
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 700,
+        "y": 160,
+        "wires": [
+            [
+                "62301a79380fa078"
+            ]
+        ]
+    },
+    {
+        "id": "3779058328aec0d7",
+        "type": "trigger",
+        "z": "ac2e70476cfaeb73",
+        "d": true,
+        "g": "2a120aa0cd484a20",
+        "name": "",
+        "op1": "number",
+        "op2": "",
+        "op1type": "flow",
+        "op2type": "nul",
+        "duration": "2",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 520,
+        "y": 240,
+        "wires": [
+            [
+                "62301a79380fa078"
+            ]
+        ]
+    },
+    {
+        "id": "6cb6e18ce11bdfe6",
+        "type": "inject",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "83192b599af6e709"
+            ]
+        ]
+    },
+    {
+        "id": "83192b599af6e709",
+        "type": "function",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "name": "function 94",
+        "func": "// Retrieve the current value of the flow variable\nlet currentValue = flow.get('number');\n\n// Retrieve the previous value from the context\nlet previousValue = context.get('previousValue');\n\n// Check if the current value is different from the previous value\nif (currentValue !== previousValue) {\n    // Update the context with the new value\n    context.set('previousValue', currentValue);\n    \n    // Send a message to trigger the next node\n    msg.payload = currentValue;\n    return msg;\n} else {\n    // If the value hasn't changed, do nothing\n    return null;\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 280,
+        "wires": [
+            [
+                "3779058328aec0d7",
+                "62301a79380fa078"
+            ]
+        ]
+    },
+    {
+        "id": "2a6063979d1af9a3",
+        "type": "ui_button",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "name": "",
+        "group": "776e41f213063855",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reduced Volume Youtube",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "green",
+        "className": "",
+        "icon": "",
+        "payload": "9",
+        "payloadType": "num",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 410,
+        "y": 180,
+        "wires": [
+            [
+                "1f14b705c89d7892"
+            ]
+        ]
+    },
+    {
+        "id": "314828d38e3df22f",
+        "type": "ui_button",
+        "z": "ac2e70476cfaeb73",
+        "g": "2a120aa0cd484a20",
+        "name": "",
+        "group": "776e41f213063855",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "AI Head",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "green",
+        "className": "",
+        "icon": "",
+        "payload": "8",
+        "payloadType": "num",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 360,
+        "y": 220,
+        "wires": [
+            [
+                "1f14b705c89d7892"
+            ]
+        ]
+    },
+    {
+        "id": "72e786147e6e681a",
+        "type": "ui_group",
+        "name": "Video",
+        "tab": "9ee1523858e04373",
+        "order": 4,
+        "disp": false,
+        "width": 16,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "776e41f213063855",
+        "type": "ui_group",
+        "name": "Videos",
+        "tab": "e09b6d2901d80d32",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "9ee1523858e04373",
+        "type": "ui_tab",
+        "name": "Delivery Dashboard",
+        "icon": "mi-smart_display",
+        "order": 20,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "e09b6d2901d80d32",
+        "type": "ui_tab",
+        "name": "ControlDashboard",
+        "icon": "mi-display_settings",
+        "order": 21,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "f40711bc49aa0829",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

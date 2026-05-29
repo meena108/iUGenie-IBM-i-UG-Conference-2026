@@ -1,0 +1,395 @@
+[
+    {
+        "id": "d4effa94387061aa",
+        "type": "tab",
+        "label": "Headers",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "db13c46c8dce7643",
+        "type": "group",
+        "z": "d4effa94387061aa",
+        "name": "Agenda Header",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "5186193eeca1c7d0",
+            "68e0313a6c14ddb2",
+            "bc0fdbd25dfc68e1",
+            "8260c6a721820d2d",
+            "f5cf3b1bbee6f8d9"
+        ],
+        "x": 14,
+        "y": 59,
+        "w": 1172,
+        "h": 162
+    },
+    {
+        "id": "ecc14c5407d9370b",
+        "type": "group",
+        "z": "d4effa94387061aa",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#a4a4a4"
+        },
+        "nodes": [
+            "17f9fbe4b00f8b6f",
+            "c545dbe4336f478a",
+            "a5d015b68a2dc8b8",
+            "14f66a6d18a3f780",
+            "6612a5c71c41a071"
+        ],
+        "x": -6,
+        "y": 259,
+        "w": 1192,
+        "h": 142
+    },
+    {
+        "id": "68e0313a6c14ddb2",
+        "type": "file in",
+        "z": "d4effa94387061aa",
+        "g": "db13c46c8dce7643",
+        "name": "",
+        "filename": "/home/STUDENT_24/iug/Headers.png",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "base64",
+        "allProps": false,
+        "x": 360,
+        "y": 180,
+        "wires": [
+            [
+                "bc0fdbd25dfc68e1",
+                "8260c6a721820d2d"
+            ]
+        ]
+    },
+    {
+        "id": "bc0fdbd25dfc68e1",
+        "type": "function",
+        "z": "d4effa94387061aa",
+        "g": "db13c46c8dce7643",
+        "name": "Convert to Base64",
+        "func": "msg.payload = \"data:image/png;base64,\" + msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 180,
+        "wires": [
+            [
+                "f5cf3b1bbee6f8d9"
+            ]
+        ]
+    },
+    {
+        "id": "f5cf3b1bbee6f8d9",
+        "type": "ui_template",
+        "z": "d4effa94387061aa",
+        "g": "db13c46c8dce7643",
+        "group": "6bcbf36f6baf8384",
+        "name": "Display Image",
+        "order": 1,
+        "width": 16,
+        "height": 2,
+        "format": "<style>\n    .image-container {\n        text-align: center;\n        max-width: 100%;\n        /* Adjust this based on your actual container size */\n        overflow: hidden;\n        /* Optional: hides scroll bars if they appear */\n    }\n\n    .responsive-image {\n        max-width: 100%;\n        height: auto;\n        transform: scale(1);\n        /* Adjust scale as needed, 0.8 means 80% of the original size */\n        transform-origin: center;\n        /* Ensures the image scales down from the center */\n    }\n</style>\n\n<div class=\"image-container\">\n    <img src=\"{{msg.payload}}\" alt=\"Image\" class=\"responsive-image\">\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1080,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8260c6a721820d2d",
+        "type": "debug",
+        "z": "d4effa94387061aa",
+        "g": "db13c46c8dce7643",
+        "name": "debug 1045",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "c545dbe4336f478a",
+        "type": "file in",
+        "z": "d4effa94387061aa",
+        "g": "ecc14c5407d9370b",
+        "name": "",
+        "filename": "/home/STUDENT_24",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "base64",
+        "allProps": false,
+        "x": 320,
+        "y": 360,
+        "wires": [
+            [
+                "a5d015b68a2dc8b8",
+                "14f66a6d18a3f780"
+            ]
+        ]
+    },
+    {
+        "id": "a5d015b68a2dc8b8",
+        "type": "function",
+        "z": "d4effa94387061aa",
+        "g": "ecc14c5407d9370b",
+        "name": "Convert to Base64",
+        "func": "msg.payload = \"data:image/png;base64,\" + msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 360,
+        "wires": [
+            [
+                "6612a5c71c41a071"
+            ]
+        ]
+    },
+    {
+        "id": "6612a5c71c41a071",
+        "type": "ui_template",
+        "z": "d4effa94387061aa",
+        "g": "ecc14c5407d9370b",
+        "group": "58f20ca815cc5f9c",
+        "name": "Display Image",
+        "order": 2,
+        "width": 16,
+        "height": 3,
+        "format": "<style>\n    .image-container {\n        text-align: center;\n        max-width: 100%;\n        /* Adjust this based on your actual container size */\n        overflow: hidden;\n        /* Optional: hides scroll bars if they appear */\n    }\n\n    .responsive-image {\n        max-width: 100%;\n        height: auto;\n    }\n</style>\n\n<div class=\"image-container\">\n    <img src=\"{{msg.payload}}\" alt=\"Image\" class=\"responsive-image\">\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1080,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "14f66a6d18a3f780",
+        "type": "debug",
+        "z": "d4effa94387061aa",
+        "g": "ecc14c5407d9370b",
+        "name": "debug 1046",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 750,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "5186193eeca1c7d0",
+        "type": "inject",
+        "z": "d4effa94387061aa",
+        "g": "db13c46c8dce7643",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 180,
+        "wires": [
+            [
+                "68e0313a6c14ddb2"
+            ]
+        ]
+    },
+    {
+        "id": "17f9fbe4b00f8b6f",
+        "type": "inject",
+        "z": "d4effa94387061aa",
+        "g": "ecc14c5407d9370b",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 300,
+        "wires": [
+            [
+                "c545dbe4336f478a"
+            ]
+        ]
+    },
+    {
+        "id": "ccfe5f3d6c689759",
+        "type": "ui_spacer",
+        "z": "d4effa94387061aa",
+        "name": "spacer",
+        "group": "b077085517919e38",
+        "order": 2,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "dc88dc59fee0ee2a",
+        "type": "ui_spacer",
+        "z": "d4effa94387061aa",
+        "name": "spacer",
+        "group": "91be74e6634a013e",
+        "order": 2,
+        "width": 16,
+        "height": 1
+    },
+    {
+        "id": "242951d6f73bac31",
+        "type": "ui_spacer",
+        "z": "d4effa94387061aa",
+        "name": "spacer",
+        "group": "91be74e6634a013e",
+        "order": 3,
+        "width": 16,
+        "height": 1
+    },
+    {
+        "id": "95005527abde986e",
+        "type": "ui_spacer",
+        "z": "d4effa94387061aa",
+        "name": "spacer",
+        "group": "91be74e6634a013e",
+        "order": 4,
+        "width": 16,
+        "height": 1
+    },
+    {
+        "id": "6bcbf36f6baf8384",
+        "type": "ui_group",
+        "name": "Banner",
+        "tab": "9ee1523858e04373",
+        "order": 2,
+        "disp": false,
+        "width": "16",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "58f20ca815cc5f9c",
+        "type": "ui_group",
+        "name": "Group",
+        "tab": "f4b901c4f019389c",
+        "order": null,
+        "disp": true,
+        "width": 6
+    },
+    {
+        "id": "b077085517919e38",
+        "type": "ui_group",
+        "name": "Scan Status",
+        "tab": "bbdc13a2aa5a8d43",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "91be74e6634a013e",
+        "type": "ui_group",
+        "name": "Image",
+        "tab": "9ee1523858e04373",
+        "order": 3,
+        "disp": false,
+        "width": 16,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "9ee1523858e04373",
+        "type": "ui_tab",
+        "name": "Delivery Dashboard",
+        "icon": "mi-smart_display",
+        "order": 20,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "f4b901c4f019389c",
+        "type": "ui_tab",
+        "name": "Header",
+        "icon": "dashboard",
+        "order": 0,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "bbdc13a2aa5a8d43",
+        "type": "ui_tab",
+        "name": "3D Facility Monitor",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "c591d043edaca460",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
